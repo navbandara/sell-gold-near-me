@@ -1,0 +1,48 @@
+.gold-rates{background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(44,35,18,.055);padding:26px;min-width:0}
+.gold-rates-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:18px 20px;margin:-26px -26px 20px;background:linear-gradient(110deg,#f7f1e3,#f3e7cc 75%,#ead9ae);border-bottom:1px solid var(--border);border-radius:10px 10px 0 0}
+.gold-rates-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:9px;font-weight:700;color:var(--gold-dark);margin-bottom:6px}
+.gold-rates-header h2{font:500 25px/1.2 var(--serif);margin:0;color:var(--text)}
+.gold-rates-header p{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.gold-rate-status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:#f4efe5;border:1px solid var(--border);border-radius:20px;padding:5px 10px;color:var(--text);font-size:10px;font-weight:700}
+.gold-rate-status:before{content:'';width:7px;height:7px;border-radius:50%;background:#8a8376}
+.gold-rate-status-live:before{background:#166534}
+.gold-rate-status-last-known:before{background:#896322}
+.gold-rate-status-unavailable:before{background:#8a3a2b}
+.gold-rates-updated{font-size:10px;color:var(--muted);margin-bottom:12px}
+.gold-rates-updated time{font-weight:600;color:#423c32;margin-left:4px}
+.gold-rates-table-wrap{width:100%;overflow:hidden;border:1px solid var(--border);border-radius:5px}
+.gold-rates-table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.gold-rates-table thead{background:#f7f4ed}
+.gold-rates-table th,.gold-rates-table td{padding:13px 11px;border-bottom:1px solid #eee8dc;font-size:11px;vertical-align:middle}
+.gold-rates-table thead th{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#5d5548}
+.gold-rates-table tbody tr:last-child th,.gold-rates-table tbody tr:last-child td{border-bottom:0}
+.gold-rates-table tbody th{font-weight:500}
+.gold-karat-badge{display:inline-block;padding:5px 8px;border:1px solid #dfcfaa;border-radius:3px;background:#faf5e9;color:var(--gold-dark);font-weight:700;white-space:nowrap}
+.gold-buy-price{color:#166534;font-weight:700;white-space:nowrap}
+.gold-sell-price{color:var(--gold-dark);font-weight:700;white-space:nowrap}
+.gold-estimate-label{display:block;margin-top:2px;color:var(--muted);font-size:8px;font-weight:400;line-height:1.2}
+.gold-rates-definitions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}
+.gold-rates-definitions p{display:grid;gap:2px;margin:0}
+.gold-rates-definitions b{font-size:10px;color:var(--text)}
+.gold-rates-definitions span,.gold-rates-unit,.gold-rates-stale{font-size:10px;color:var(--muted);line-height:1.55}
+.gold-rates-unit{margin:13px 0 0}
+.gold-rates-stale{padding:9px 11px;margin:12px 0 0;border-left:2px solid var(--gold);background:#faf6eb}
+.gold-rates-unavailable{padding:16px;background:#faf8f3;border:1px solid var(--border);border-radius:4px}
+.gold-rates-unavailable p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.gold-rates-unavailable .button{font-size:11px;padding:9px 12px}
+.gold-rates-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:10px;color:var(--muted)}
+.gold-rates-footer a:not(.text-link){color:var(--gold-dark);text-decoration:underline;text-underline-offset:2px}
+.gold-value-calculator{margin:0;align-self:start}
+.gold-value-calculator .calc-heading{font:500 24px/1.25 var(--serif);color:var(--text);margin:0 0 6px}
+.gold-calculator-intro{font-size:11px;color:var(--muted);margin:0 0 18px}
+.gold-value-calculator .calc-fields{grid-template-columns:1fr;gap:12px}
+.gold-value-calculator .calc-fields label{font-size:10px}
+.gold-value-calculator .calc-result{margin-top:17px;padding:15px;gap:5px}
+.gold-value-calculator .calc-result strong{overflow-wrap:anywhere}
+.gold-price-page{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:24px;align-items:start}
+.gold-price-page>.gold-rates{grid-column:1/-1}
+.gold-price-page>.gold-value-calculator{grid-column:1}
+.gold-price-page>.button{grid-column:2;justify-self:start;align-self:end;margin-bottom:18px}
+@media(max-width:1050px){.gold-value-calculator .calc-fields{grid-template-columns:1fr 1fr}.gold-price-page{grid-template-columns:1fr}.gold-price-page>.gold-rates,.gold-price-page>.gold-value-calculator,.gold-price-page>.button{grid-column:1}.gold-price-page>.button{margin:0}}
+@media(max-width:640px){.gold-rates{padding:18px}.gold-rates-header{margin:-18px -18px 16px;padding:15px 16px;gap:10px}.gold-rates-header h2{font-size:21px}.gold-rates-header p{font-size:10px}.gold-rate-status{padding:4px 7px;font-size:9px}.gold-rates-table-wrap{overflow:visible}.gold-rates-table,.gold-rates-table tbody{display:block;width:100%}.gold-rates-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.gold-rates-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:7px 8px;border-bottom:1px solid #eee8dc}.gold-rates-table tbody tr:last-child{border-bottom:0}.gold-rates-table th,.gold-rates-table td{display:block;padding:6px 5px;border:0;font-size:10px;white-space:normal}.gold-rates-table tbody th{grid-column:1}.gold-rates-table tbody td:nth-child(2){grid-column:2;text-align:right;align-self:center;color:var(--muted)}.gold-rates-table tbody td:nth-child(3),.gold-rates-table tbody td:nth-child(4){grid-column:span 1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:10px}.gold-rates-table tbody td:nth-child(3):before{content:'Buying price';font-size:8px;color:var(--muted);font-weight:400}.gold-rates-table tbody td:nth-child(4):before{content:'Selling price';font-size:8px;color:var(--muted);font-weight:400}.gold-rates-definitions{gap:10px}.gold-rates-definitions span,.gold-rates-unit,.gold-rates-stale{font-size:9px}.gold-rates-footer{align-items:flex-start;flex-direction:column}.gold-value-calculator .calc-fields{grid-template-columns:1fr}.gold-price-page{padding-top:38px;padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){.gold-rates *{scroll-behavior:auto;transition:none!important}}
