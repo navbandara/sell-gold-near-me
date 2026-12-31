@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useGoldRates } from '../hooks/useGoldRates';
 import { formatLkr, getKaratRate, GOLD_KARATS } from '../utils/goldCalculations';
 import { GOLD_RATE_UNIT_CONFIRMED } from '../services/goldRates';
@@ -5,7 +6,7 @@ import { GOLD_RATE_UNIT_CONFIRMED } from '../services/goldRates';
 function formattedTimestamp(value: string | null): string {
   if (!value) return 'Not yet available';
   return new Intl.DateTimeFormat('en-LK', {
-    timeZone: 'Asia/Colombo', day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true
+    timeZone: 'Asia/Colombo', day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
   }).format(new Date(value));
 }
 
@@ -29,7 +30,36 @@ function readableRateError(error: string | null): string {
 }
 
 export default function GoldRates() {
-  const { rates, loading, error, refresh, status, sourceUpdatedAt } = useGoldRates();
+  const { rates, loading, error, refresh, status, sourceUpdatedAt, lastCheckedAt } = useGoldRates();
+  const previousPrices = useRef<Record<string, number> | null>(null);
+  const animationTimer = useRef<number | null>(null);
+  const [changedPrices, setChangedPrices] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    if (!rates) return;
+    const currentPrices: Record<string, number> = {};
+    for (const row of GOLD_KARATS) {
+      currentPrices[`buy-${row.karat}`] = getKaratRate(rates.bid, row.karat);
+      currentPrices[`sell-${row.karat}`] = getKaratRate(rates.ask, row.karat);
+    }
+    if (previousPrices.current) {
+      const changed = new Set(Object.keys(currentPrices).filter((key) => currentPrices[key] !== previousPrices.current?.[key]));
+      if (changed.size > 0) {
+        setChangedPrices(changed);
+        if (animationTimer.current !== null) window.clearTimeout(animationTimer.current);
+        animationTimer.current = window.setTimeout(() => {
+          setChangedPrices(new Set());
+          animationTimer.current = null;
+        }, 1_800);
+      }
+    }
+    previousPrices.current = currentPrices;
+  }, [rates]);
+
+  useEffect(() => () => {
+    if (animationTimer.current !== null) window.clearTimeout(animationTimer.current);
+  }, []);
+
   return <section className="gold-rates" aria-labelledby="gold-rates-title">
     <header className="gold-rates-header">
       <div>
@@ -39,7 +69,7 @@ export default function GoldRates() {
       </div>
       <GoldRateStatus/>
     </header>
-    <div className="gold-rates-updated">Rate data updated <time dateTime={sourceUpdatedAt ?? undefined}>{formattedTimestamp(sourceUpdatedAt)}</time></div>
+    <div className="gold-rates-updated"><span>Rate data updated <time dateTime={sourceUpdatedAt ?? undefined}>{formattedTimestamp(sourceUpdatedAt)}</time></span>{lastCheckedAt && <span>Last checked <time dateTime={lastCheckedAt}>{formattedTimestamp(lastCheckedAt)}</time></span>}</div>
     {!rates && <div className="gold-rates-unavailable" role="status">
       <p>{loading ? 'Loading the latest available gold rates…' : readableRateError(error)}</p>
       {!loading && <button className="button button-dark" type="button" onClick={() => void refresh()}>Try again</button>}
@@ -50,8 +80,8 @@ export default function GoldRates() {
         <tbody>{GOLD_KARATS.map((row) => <tr key={row.karat}>
           <th scope="row"><span className="gold-karat-badge">{row.karat}</span></th>
           <td>{row.purity}</td>
-          <td className="gold-buy-price">{rates ? formatLkr(getKaratRate(rates.bid, row.karat)) : 'Unavailable'}{rates && row.ratio < 1 && <small className="gold-estimate-label">Estimate</small>}</td>
-          <td className="gold-sell-price">{rates ? formatLkr(getKaratRate(rates.ask, row.karat)) : 'Unavailable'}{rates && row.ratio < 1 && <small className="gold-estimate-label">Estimate</small>}</td>
+          <td className="gold-buy-price"><span className={changedPrices.has(`buy-${row.karat}`) ? 'gold-rate-value gold-rate-value-changed' : 'gold-rate-value'}>{rates ? formatLkr(getKaratRate(rates.bid, row.karat)) : 'Unavailable'}</span>{rates && row.ratio < 1 && <small className="gold-estimate-label">Estimate</small>}</td>
+          <td className="gold-sell-price"><span className={changedPrices.has(`sell-${row.karat}`) ? 'gold-rate-value gold-rate-value-changed' : 'gold-rate-value'}>{rates ? formatLkr(getKaratRate(rates.ask, row.karat)) : 'Unavailable'}</span>{rates && row.ratio < 1 && <small className="gold-estimate-label">Estimate</small>}</td>
         </tr>)}</tbody>
       </table>
     </div>

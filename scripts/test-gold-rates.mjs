@@ -47,7 +47,7 @@ try {
   assert.equal(ratePageHtml.includes('gold-rates'), true, 'gold price page must render the gold rate widget');
   assert.equal(ratePageHtml.includes('Gold value calculator'), true, 'calculator stays only on the gold price page');
   assert.equal(REQUEST_TIMEOUT_MS, 15_000);
-  assert.equal(POLL_INTERVAL_MS, 30_000);
+  assert.equal(POLL_INTERVAL_MS, 10_000);
   assert.equal(retryAfterMs('60'), 60_000);
 
   const originalFetch = globalThis.fetch;

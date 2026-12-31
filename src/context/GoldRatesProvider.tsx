@@ -3,7 +3,7 @@ import { fetchGoldRates, GoldRateRequestError } from '../services/goldRates';
 import type { GoldRateData, GoldRatesState, GoldRateStatus } from '../types/goldRates';
 
 const GoldRatesContext = createContext<GoldRatesState | null>(null);
-const POLL_INTERVAL_MS = 30_000;
+const POLL_INTERVAL_MS = 10_000;
 const MAX_LIVE_AGE_MS = 24 * 60 * 60 * 1000;
 const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
 
