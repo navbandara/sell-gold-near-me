@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, MapPin, Phone } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import { searchGoldLocations, toSriLankanInternationalPhone } from '../data/goldLocations';
 import '../styles/locations.css';
 
@@ -25,7 +25,6 @@ export default function LocationsDirectory() {
     {matches.length > 0 ? <div className="locations-grid" id="locations-directory-results">
       {matches.map(({ name, city, address, phone }) => {
         const internationalPhone = toSriLankanInternationalPhone(phone);
-        const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
         return <article className="location-card" key={name}>
           <div className="location-card-heading">
             <span className="location-card-icon" aria-hidden="true"><MapPin size={18}/></span>
@@ -37,9 +36,6 @@ export default function LocationsDirectory() {
           </a>
           <div className="location-card-actions">
             <a className="button button-dark" href={`tel:${internationalPhone}`}><Phone size={15} aria-hidden="true"/>Call</a>
-            <a className="button button-outline-dark" href={directionsUrl} target="_blank" rel="noopener noreferrer">
-              <MapPin size={15} aria-hidden="true"/>Get Directions<ExternalLink size={13} aria-hidden="true"/>
-            </a>
           </div>
         </article>;
       })}
