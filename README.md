@@ -28,7 +28,7 @@ The public rate card currently omits an external source label and link. The data
 
 ## Site content
 
-- Page copy, navigation, FAQs, and article data live in `src/data/site.ts`.
+- Page copy, navigation and FAQs live in `src/data/site.ts`.
 - Images and their alt text are mapped in `src/data/pageImages.ts`.
 - Brand logo files live in `public/assets/logo/` and are rendered through `src/components/BrandLogo.tsx`.
 - No Sell Gold Near Me phone, address, branch, or transaction details are published until verified.
