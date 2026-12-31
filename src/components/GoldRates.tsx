@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useGoldRates } from '../hooks/useGoldRates';
 import { formatLkr, getKaratRate, GOLD_KARATS } from '../utils/goldCalculations';
 import { GOLD_RATE_UNIT_CONFIRMED } from '../services/goldRates';
@@ -16,8 +15,21 @@ export function GoldRateStatus() {
   return <span className={`gold-rate-status gold-rate-status-${status}`} role="status">{label}</span>;
 }
 
+function readableRateError(error: string | null): string {
+  if (!error) return 'The rate source did not return usable data.';
+  if (error === 'Gold rate service is not configured.') {
+    return 'Gold rates are not configured for this build. Set VITE_GOLD_RATES_URL and VITE_SUPABASE_ANON_KEY in the hosting build environment, then redeploy.';
+  }
+  if (/HTTP 401|HTTP 403/.test(error)) return 'The rate service rejected its public key. Check VITE_SUPABASE_ANON_KEY in the hosting build environment.';
+  if (/HTTP 429/.test(error)) return 'The rate service is temporarily limiting requests. It will be checked again automatically.';
+  if (/timed out/i.test(error)) return 'The rate service did not respond in time. It will be checked again automatically.';
+  if (/invalid JSON|valid record|usable data/i.test(error)) return 'The rate service returned data in an unexpected format. It will be checked again automatically.';
+  if (/HTTP 5\d\d/.test(error)) return 'The rate service is temporarily unavailable. It will be checked again automatically.';
+  return 'The rate service could not be reached. Check your connection or try again.';
+}
+
 export default function GoldRates() {
-  const { rates, loading, status, sourceUpdatedAt } = useGoldRates();
+  const { rates, loading, error, refresh, status, sourceUpdatedAt } = useGoldRates();
   return <section className="gold-rates" aria-labelledby="gold-rates-title">
     <header className="gold-rates-header">
       <div>
@@ -29,8 +41,8 @@ export default function GoldRates() {
     </header>
     <div className="gold-rates-updated">Rate data updated <time dateTime={sourceUpdatedAt ?? undefined}>{formattedTimestamp(sourceUpdatedAt)}</time></div>
     {!rates && <div className="gold-rates-unavailable" role="status">
-      <p>{loading ? 'Loading the latest available gold rates…' : 'Gold rates are currently unavailable. Try again later.'}</p>
-      {!loading && <Link className="button button-dark" to="/contact/">Contact information</Link>}
+      <p>{loading ? 'Loading the latest available gold rates…' : readableRateError(error)}</p>
+      {!loading && <button className="button button-dark" type="button" onClick={() => void refresh()}>Try again</button>}
     </div>}
     <div className="gold-rates-table-wrap">
       <table className="gold-rates-table">
