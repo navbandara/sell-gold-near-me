@@ -34,9 +34,6 @@ export default function LocationsDirectory() {
           <a className="location-phone" href={`tel:${internationalPhone}`}>
             <Phone size={15} aria-hidden="true"/><span>{phone}</span>
           </a>
-          <div className="location-card-actions">
-            <a className="button button-dark" href={`tel:${internationalPhone}`}><Phone size={15} aria-hidden="true"/>Call</a>
-          </div>
         </article>;
       })}
     </div> : <p className="locations-empty" role="status">No listings match that search. Try another location or address.</p>}

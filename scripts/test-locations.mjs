@@ -26,7 +26,8 @@ try {
   const cards = html.match(/<article class="location-card">[\s\S]*?<\/article>/g) || [];
   assert.equal(cards.length, 17, 'the Locations route renders all 17 cards');
   assert.equal(cards.every(card => !card.includes('<img')), true, 'location cards contain no images');
-  assert.equal((html.match(/href="tel:\+94/g) || []).length, 34, 'each card has a phone link and a Call button');
+  assert.equal((html.match(/href="tel:\+94/g) || []).length, 17, 'each card keeps one clickable phone number');
+  assert.equal(html.includes('>Call<'), false, 'Call buttons are removed');
   assert.equal((html.match(/https:\/\/www\.google\.com\/maps\/search/g) || []).length, 0, 'Get Directions buttons are removed');
   assert.equal(html.includes('Get Directions'), false);
   const majesticCard = cards.find(card => card.includes('<h3>Majestic City</h3>'));
@@ -42,7 +43,7 @@ try {
   assert.equal(html.includes('Ran Lanka'), false, 'source branding is absent from public rendered content');
   assert.equal(html.includes('page-heading-image'), false, 'Locations heading has no image');
   assert.equal(html.includes('gold-rates'), false, 'rate widget is absent from Locations');
-  console.log('Location data, search, phone formatting, call links, cards, disclaimer and page scope passed.');
+  console.log('Location data, search, phone links, cards, disclaimer and page scope passed.');
 } finally {
   await server.close();
 }

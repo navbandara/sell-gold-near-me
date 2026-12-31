@@ -12,10 +12,8 @@
 .location-card-city{margin:3px 0 0;color:var(--muted);font-size:10px}
 .location-card address{min-height:48px;color:#514b42;font-size:12px;font-style:normal;line-height:1.6}
 .location-phone{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:10px;color:var(--gold-dark);font-size:13px;font-weight:700}
-.location-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
-.location-card-actions .button{min-height:40px;padding:9px 12px;font-size:11px}
 .locations-directory-note{margin:24px 0 0;padding:14px 16px;border-left:2px solid var(--gold);background:var(--soft);color:var(--muted);font-size:11px}
 .locations-empty{padding:20px;border:1px solid var(--border);background:#fff;color:var(--muted)}
 @media(max-width:950px){.locations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.locations-grid{grid-template-columns:1fr}.location-card{padding:18px}.locations-directory h2{font-size:28px}.location-card address{min-height:0}.location-card-actions .button{flex:1;justify-content:center}}
+@media(max-width:600px){.locations-grid{grid-template-columns:1fr}.location-card{padding:18px}.locations-directory h2{font-size:28px}.location-card address{min-height:0}}
 @media(prefers-reduced-motion:reduce){.locations-directory *{scroll-behavior:auto;transition:none!important}}
