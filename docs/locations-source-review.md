@@ -4,7 +4,7 @@ The local directory dataset reproduces names, addresses, and telephone numbers s
 
 Review flags:
 
-- The directory lists Bambalapitiya Head Office at `123 Bauddhaloka Mawatha, Colombo 00400`. The source contact page instead gives `McLaren’s Building, 2nd Floor, Baudhdhaloka Mawatha, Colombo 04`. Preserve the directory address in the local dataset, but verify which address is authorized before publishing.
+- The current Sell Gold Near Me main office contact is centrally configured as `123 Bauddhaloka Mawatha, Colombo 00400, Sri Lanka` with phone `071 271 4714`. The Bambalapitiya Head Office directory listing uses this main contact. This does not verify any of the other directory entries as company branches.
 - Pepiliyana and Dehiwala are separate source entries but share the same address and telephone number. Keep both source entries distinct and confirm whether both should be presented.
 - Lattice has only the partial address `Lattice, Colombo, Sri Lanka`. Do not add a street address or map pin.
 - The source data does not confirm WhatsApp availability per location; do not add WhatsApp links.

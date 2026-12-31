@@ -7,8 +7,10 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const data = await server.ssrLoadModule('/src/data/goldLocations.ts');
+  const contact = await server.ssrLoadModule('/src/data/contact.ts');
   const { Site } = await server.ssrLoadModule('/src/main.tsx');
   const { goldLocationListings, searchGoldLocations, toSriLankanInternationalPhone } = data;
+  const { primaryContact } = contact;
   assert.equal(goldLocationListings.length, 17, 'all supplied directory entries are present');
   assert.equal(searchGoldLocations('').length, 17);
   assert.equal(searchGoldLocations('kollupitiya')[0].name, 'Kollupitiya');
@@ -16,6 +18,15 @@ try {
   assert.equal(searchGoldLocations('Nawala Road')[0].name, 'Nawala');
   assert.equal(searchGoldLocations('Majestic City')[0].address, '3rd Floor, Majestic City, 21 Station Rd, Colombo 00400');
   assert.equal(searchGoldLocations('Lattice Business Space')[0].address, '142 Bauddhaloka Mawatha, Colombo 00400');
+  assert.equal(primaryContact.phoneDisplay, '071 271 4714');
+  assert.equal(primaryContact.telHref, 'tel:+94712714714');
+  assert.equal(primaryContact.whatsappHref, 'https://wa.me/94712714714');
+  assert.equal(primaryContact.address, '123 Bauddhaloka Mawatha, Colombo 00400, Sri Lanka');
+  assert.equal(primaryContact.mapsHref, 'https://www.google.com/maps/search/?api=1&query=123+Bauddhaloka+Mawatha%2C+Colombo+00400%2C+Sri+Lanka');
+  const headOffice = goldLocationListings.find(item => item.name === 'Bambalapitiya Head Office');
+  assert.equal(headOffice.address, primaryContact.address);
+  assert.equal(headOffice.phone, primaryContact.phoneDisplay);
+  assert.equal(goldLocationListings.find(item => item.name === 'Lattice Business Space').phone, '011 454 4644');
   assert.equal(searchGoldLocations('no matching listing').length, 0);
   assert.equal(toSriLankanInternationalPhone('011 454 4644'), '+94114544644');
   assert.equal(toSriLankanInternationalPhone('071 171 4714'), '+94711714714');
@@ -26,10 +37,10 @@ try {
   const cards = html.match(/<article class="location-card">[\s\S]*?<\/article>/g) || [];
   assert.equal(cards.length, 17, 'the Locations route renders all 17 cards');
   assert.equal(cards.every(card => !card.includes('<img')), true, 'location cards contain no images');
-  assert.equal((html.match(/href="tel:\+94/g) || []).length, 17, 'each card keeps one clickable phone number');
-  assert.equal(html.includes('>Call<'), false, 'Call buttons are removed');
-  assert.equal((html.match(/https:\/\/www\.google\.com\/maps\/search/g) || []).length, 0, 'Get Directions buttons are removed');
-  assert.equal(html.includes('Get Directions'), false);
+  assert.equal(cards.reduce((count, card) => count + (card.match(/href="tel:\+94/g) || []).length, 0), 17, 'each card keeps one clickable phone number');
+  assert.equal(cards.some(card => card.includes('>Call<')), false, 'Call buttons are removed from location cards');
+  assert.equal(cards.some(card => card.includes('https://www.google.com/maps/search')), false, 'Get Directions buttons are removed from location cards');
+  assert.equal(cards.some(card => card.includes('Get Directions')), false);
   const majesticCard = cards.find(card => card.includes('<h3>Majestic City</h3>'));
   assert.ok(majesticCard, 'Majestic City card is rendered');
   assert.ok(majesticCard.includes('3rd Floor, Majestic City, 21 Station Rd, Colombo 00400'));
@@ -38,12 +49,22 @@ try {
   const latticeCard = cards.find(card => card.includes('<h3>Lattice Business Space</h3>'));
   assert.ok(latticeCard, 'Lattice Business Space card is rendered');
   assert.ok(latticeCard.includes('142 Bauddhaloka Mawatha, Colombo 00400'));
-  assert.equal(html.includes('WhatsApp'), false, 'unverified WhatsApp links are omitted');
+  assert.equal(cards.some(card => card.includes('WhatsApp')), false, 'unverified WhatsApp links are omitted from directory entries');
   assert.equal(html.includes('ownership or affiliation with Sell Gold Near Me has not been verified'), true);
   assert.equal(html.includes('Ran Lanka'), false, 'source branding is absent from public rendered content');
   assert.equal(html.includes('page-heading-image'), false, 'Locations heading has no image');
   assert.equal(html.includes('gold-rates'), false, 'rate widget is absent from Locations');
-  console.log('Location data, search, phone links, cards, disclaimer and page scope passed.');
+  const contactHtml = renderToStaticMarkup(React.createElement(StaticRouter, { location: '/contact/' }, React.createElement(Site)));
+  assert.ok(contactHtml.includes('tel:+94712714714'));
+  assert.ok(contactHtml.includes('https://wa.me/94712714714'));
+  assert.ok(contactHtml.includes(primaryContact.address));
+  assert.ok(contactHtml.includes(primaryContact.mapsHref.replaceAll('&', '&amp;')));
+  const homeHtml = renderToStaticMarkup(React.createElement(StaticRouter, { location: '/' }, React.createElement(Site)));
+  assert.ok(homeHtml.includes('tel:+94712714714'));
+  assert.ok(homeHtml.includes('https://wa.me/94712714714'));
+  assert.equal(homeHtml.includes('gold-rates'), false, 'rate widget remains off the homepage');
+  assert.equal(homeHtml.includes('Ran Lanka'), false, 'source branding is absent from homepage');
+  console.log('Location directory, centralized contact details, routes, links and page scope passed.');
 } finally {
   await server.close();
 }

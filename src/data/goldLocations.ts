@@ -1,3 +1,5 @@
+import { primaryContact } from './contact';
+
 export interface GoldLocationListing {
   name: string;
   city: string;
@@ -6,7 +8,7 @@ export interface GoldLocationListing {
 }
 
 export const goldLocationListings: GoldLocationListing[] = [
-  { name: 'Bambalapitiya Head Office', city: 'Colombo', address: '123 Bauddhaloka Mawatha, Colombo 00400, Sri Lanka', phone: '011 454 4644' },
+  { name: 'Bambalapitiya Head Office', city: 'Colombo', address: primaryContact.address, phone: primaryContact.phoneDisplay },
   { name: 'Kollupitiya', city: 'Colombo', address: 'No. 23, 8/1 Schofield Place, Colombo 00300, Sri Lanka', phone: '071 171 4714' },
   { name: 'Kohuwala', city: 'Colombo', address: '2nd Floor, 129 Dutugemunu Street, Colombo 10250, Sri Lanka', phone: '074 171 4714' },
   { name: 'Nawala', city: 'Sri Jayawardenepura Kotte', address: 'Dialog Building, Level 02, 275 Nawala Road, Sri Jayawardenepura Kotte 10250, Sri Lanka', phone: '071 371 5715' },

@@ -35,7 +35,7 @@ export const seoPages = [
 
 export const landingContent: Record<string, { intro: string; sections: { heading: string; body: string; points?: string[] }[] }> = {
   '/gold-buyer-near-me/': {
-    intro: 'Searching for a gold buyer near you? Use this checklist to compare nearby options before travelling. This website does not publish verified Sell Gold Near Me branch addresses or contact details.',
+    intro: 'Searching for a gold buyer near you? Use this checklist to compare nearby options before travelling. Main contact details for Sell Gold Near Me are listed on the Contact page; third-party directory listings are not confirmed as company branches.',
     sections: [
       { heading: 'Check the details before you visit', body: 'Confirm the buyer’s current address, opening hours and whether an appointment is needed directly with that business. Search listings can be outdated, so check the location before setting out.', points: ['Ask which gold items can be assessed.', 'Confirm the rate and unit used for the calculation.', 'Ask how purity and weight are checked.', 'Request a clear explanation of any adjustments.'] },
       { heading: 'Compare a valuation carefully', body: 'A quoted amount depends on the item and the buyer’s terms. Compare the purity result, net gold weight, rate applied and any deductions instead of comparing only a headline rate.' },
@@ -100,16 +100,16 @@ export const faqItems = [
   ['How is a gold buying price calculated?', 'There is no single method for every buyer. Ask what rate is applied, how purity and weight are measured, and whether deductions affect the final figure.'],
   ['What should I bring when asking for a valuation?', 'Confirm requirements with the buyer before visiting. Ask whether identification or any other information is required; requirements differ by business.'],
   ['Can I request a valuation before selling?', 'Ask the buyer whether an assessment is available and whether it has a fee or any obligation. Terms differ and should be confirmed before proceeding.'],
-  ['How can I contact a gold buyer in Colombo?', 'Contact the business using details from its current official listing and verify the address and opening hours. Sell Gold Near Me does not currently publish verified contact or branch details.'],
+  ['How can I contact Sell Gold Near Me?', 'Call or WhatsApp 071 271 4714, or visit 123 Bauddhaloka Mawatha, Colombo 00400, Sri Lanka. Third-party directory listings are not confirmed as Sell Gold Near Me branches.'],
 ];
 
 export const siteMetadata: Record<string, { title: string; description: string }> = {
   '/': { title: 'Sell Gold Near Me | Gold Buyer Guidance in Sri Lanka', description: 'Compare Gold Buyers Near Me in Sri Lanka with practical questions about purity, weight, rates and terms before discussing a possible sale.' },
-  '/about-us/': { title: 'About Sell Gold Near Me | Gold Valuation Information', description: 'Learn what the Sell Gold Near Me website covers and which business, contact and location details are not currently verified for publication.' },
+  '/about-us/': { title: 'About Sell Gold Near Me | Gold Valuation Information', description: 'Learn what this website covers and find its main telephone number and office address. Third-party branch affiliations are not verified.' },
   '/our-services/': { title: 'Gold Buying Services | Sell Gold Guidance', description: 'Review guides to old gold, jewellery, purity testing, valuation and cash for gold. Confirm service availability and terms with each buyer.' },
   '/gold-price-today/': { title: 'Gold Price Today Sri Lanka | Buying and Selling Rates', description: 'Check the latest available gold buying and selling rates in Sri Lanka, including the displayed update time and purity estimates.' },
   '/our-locations/': { title: 'Gold Buyer Locations in Sri Lanka | Sell Gold Near Me', description: 'Search directory location listings by name, city or address. Verify business affiliation, phone and address before travelling.' },
-  '/contact/': { title: 'Contact Sell Gold Near Me | Verified Details', description: 'Check the contact information page for Sell Gold Near Me. Contact details are not currently verified for publication.' },
+  '/contact/': { title: 'Contact Sell Gold Near Me | Call, WhatsApp and Office Address', description: 'Call or WhatsApp Sell Gold Near Me at 071 271 4714 or find the office at 123 Bauddhaloka Mawatha, Colombo 00400, Sri Lanka.' },
   '/blog/': { title: 'Gold Selling Guides and Valuation Articles | Sell Gold Near Me', description: 'Read practical guides about gold weight, purity testing, rate units, cash for gold and comparing a valuation.' },
   '/faqs/': { title: 'Gold Selling and Valuation FAQs | Sell Gold Near Me', description: 'Answers to common questions about finding a gold buyer, checking purity, understanding weight and comparing an offer.' },
   '/gold-buyer-near-me/': { title: 'Gold Buyer Near Me | How to Compare Buyers', description: 'A practical checklist for comparing a gold buyer near you, verifying a location and understanding purity, weight and rate details.' },

@@ -31,7 +31,7 @@ The public rate card currently omits an external source label and link. The data
 - Page copy, navigation, FAQs, and article data live in `src/data/site.ts`.
 - Images and their alt text are mapped in `src/data/pageImages.ts`.
 - Brand logo files live in `public/assets/logo/` and are rendered through `src/components/BrandLogo.tsx`.
-- No Sell Gold Near Me phone, address, branch, or transaction details are published until verified.
+- Main contact details are centralized in `src/data/contact.ts`. Third-party directory entries are not represented as verified Sell Gold Near Me branches.
 
 ## Cloudflare Pages
 
