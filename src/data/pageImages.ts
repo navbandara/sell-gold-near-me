@@ -8,7 +8,7 @@ export const pageImages:Record<string,PageImage>={
  '/our-services/':asset('gold-services','Jewellery inspection and gold appraisal at a bright professional counter',true),
  '/gold-price-today/':asset('gold-price-today','Gold bars, rings and jewellery on a light stone surface',true),
  '/our-locations/':asset('gold-locations','Illustrative bright jewellery showroom interior; not a photograph of a specific branch',true),
- '/contact/':asset('gold-contact','Customer speaking with a gold appraiser at an ivory jewellery counter'),
+ '/contact/':asset('gold-contact','Illustrative customer discussion at an ivory jewellery counter'),
  '/blog/':asset('gold-blog','Gold jewellery and a jeweller’s loupe on an ivory workbench',true),
  '/faqs/':asset('gold-education','Gold chain, bangle, ring and earrings photographed on ivory fabric')
 };
@@ -21,16 +21,15 @@ export const landingImages:Record<string,PageImage>={
  '/old-gold-buyer/':asset('old-gold-buyer','Traditional gold chains, bangles and rings with realistic signs of wear'),
  '/jewellery-buyer/':asset('jewellery-buyer','Gold necklaces, bracelets, earrings and rings in an ivory-lined tray')
 };
-export const branchImage=asset('gold-locations','Illustrative jewellery showroom interior; this is not a photograph of the branch',true);
 export const serviceImages:Record<string,PageImage>={
- 'Old Gold Buyer':landingImages['/old-gold-buyer/'],
- 'Second Hand Gold Buyer':asset('sell-gold','Customer presenting gold jewellery for professional valuation'),
- 'Diamond Jewellery Buyer':landingImages['/jewellery-buyer/'],
- 'Free Gold Testing and Valuation':asset('gold-valuation','Gold bracelet on a precision digital jewellery scale'),
- 'Gold Jewellery Buyer':landingImages['/gold-buyer-sri-lanka/'],
- 'Cash for Gold':landingImages['/cash-for-gold/'],
- 'Gold Coins and Bars':pageImages['/gold-price-today/'],
- 'Gold Purity Checking':asset('gold-purity-testing','Professional checking gold jewellery with a modern testing instrument')
+ 'Selling old gold':landingImages['/old-gold-buyer/'],
+ 'Pre-owned jewellery':asset('sell-gold','Illustrative gold jewellery arranged for a valuation discussion'),
+ 'Diamond jewellery':landingImages['/jewellery-buyer/'],
+ 'Gold testing and valuation':asset('gold-valuation','Gold bracelet on a precision jewellery scale'),
+ 'Gold jewellery':landingImages['/gold-buyer-sri-lanka/'],
+ 'Cash for gold':landingImages['/cash-for-gold/'],
+ 'Gold coins and bars':pageImages['/gold-price-today/'],
+ 'Gold purity checking':asset('gold-purity-testing','Illustrative gold jewellery purity checking with a testing instrument')
 };
 const postAssets=[
  ['gold-weight-and-value-why-accurate-weighing-matters-when-selling-gold-in-sri-lanka','gold-valuation','Gold bracelet being weighed on a precision jewellery scale'],

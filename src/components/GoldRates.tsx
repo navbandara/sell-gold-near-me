@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useGoldRates } from '../hooks/useGoldRates';
 import { formatLkr, getKaratRate, GOLD_KARATS } from '../utils/goldCalculations';
 import { GOLD_RATE_UNIT_CONFIRMED } from '../services/goldRates';
@@ -22,14 +23,14 @@ export default function GoldRates() {
       <div>
         <div className="gold-rates-eyebrow">Sri Lanka Gold Rate Today</div>
         <h2 id="gold-rates-title">Sri Lanka Gold Rate Today</h2>
-        <p>Gold buying and selling prices based on the latest available Ran Lanka Gold Buyers rates.</p>
+        <p>Check the latest available gold buying and selling rates in Sri Lanka.</p>
       </div>
       <GoldRateStatus/>
     </header>
-    <div className="gold-rates-updated">Source updated <time dateTime={sourceUpdatedAt ?? undefined}>{formattedTimestamp(sourceUpdatedAt)}</time></div>
+    <div className="gold-rates-updated">Rate data updated <time dateTime={sourceUpdatedAt ?? undefined}>{formattedTimestamp(sourceUpdatedAt)}</time></div>
     {!rates && <div className="gold-rates-unavailable" role="status">
-      <p>{loading ? 'Loading the latest available gold rates…' : 'Gold rates are currently unavailable. Please contact us for the latest prices.'}</p>
-      {!loading && <a className="button button-dark" href="tel:+94712714714">Call for current prices</a>}
+      <p>{loading ? 'Loading the latest available gold rates…' : 'Gold rates are currently unavailable. Try again later.'}</p>
+      {!loading && <Link className="button button-dark" to="/contact/">Contact information</Link>}
     </div>}
     <div className="gold-rates-table-wrap">
       <table className="gold-rates-table">
@@ -42,9 +43,8 @@ export default function GoldRates() {
         </tr>)}</tbody>
       </table>
     </div>
-      <div className="gold-rates-definitions"><p><b>Buying Price</b><span>The amount we pay when you sell gold to us.</span></p><p><b>Selling Price</b><span>The amount you pay when purchasing gold from us.</span></p></div>
+      <div className="gold-rates-definitions"><p><b>Buying Price</b><span>An indicative rate a buyer may use when assessing gold for purchase.</span></p><p><b>Selling Price</b><span>An indicative rate quoted when gold is offered for sale.</span></p></div>
       <p className="gold-rates-unit">{GOLD_RATE_UNIT_CONFIRMED ? 'Rates per pawn (8g). ' : 'The source unit has not been verified; per-pawn (8g) rates are not confirmed. '}Lower-karat prices are estimates derived from the 24KT base rate. Final valuation depends on verified purity, weight and applicable adjustments.</p>
     {rates && status === 'last-known' && <p className="gold-rates-stale" role="status">These are last known rates and may be outdated. Confirm current prices before relying on them.</p>}
-    <footer className="gold-rates-footer"><span>Source: <a href="https://ranlankagoldbuyer.com/gold-rate" target="_blank" rel="noopener noreferrer">Ran Lanka Gold Buyers</a></span></footer>
   </section>;
 }
