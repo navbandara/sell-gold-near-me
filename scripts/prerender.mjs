@@ -7,14 +7,15 @@ import path from 'node:path';
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
-  const [{ Site }, { brand, seoPages, siteMetadata }] = await Promise.all([
+  const [{ Site }, { brand, seoPages, blogItems, siteMetadata }] = await Promise.all([
     server.ssrLoadModule('/src/main.tsx'),
     server.ssrLoadModule('/src/data/site.ts'),
   ]);
   const domain = process.env.PRODUCTION_DOMAIN || brand.domain;
   const routes = [
-    '/', '/about-us/', '/gold-price-today/', '/our-services/', '/our-locations/', '/contact/', '/faqs/',
+    '/', '/about-us/', '/gold-price-today/', '/our-services/', '/our-locations/', '/blog/', '/contact/', '/faqs/',
     ...seoPages.map(page => page.path),
+    ...blogItems.map(article => `/blog/${article.slug}/`),
   ];
   const template = await readFile('dist/index.html', 'utf8');
   const escapeAttribute = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -29,7 +30,7 @@ try {
     const html = template.replace('<!--app-html-->', app)
       .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
       .replace(/<meta name="description" content=".*?"\s*\/>/, `<meta name="description" content="${description}"/>`)
-      .replace('</head>', `<link rel="canonical" href="${canonical}"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${canonical}"/><meta property="og:type" content="website"/><meta property="og:image" content="${domain}/assets/images/gold-jewellery-hero.webp"/><meta property="og:image:alt" content="Gold jewellery arranged on ivory fabric"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${title}"/><meta name="twitter:description" content="${description}"/></head>`);
+      .replace('</head>', `<link rel="canonical" href="${canonical}"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${canonical}"/><meta property="og:type" content="${route.startsWith('/blog/') && route !== '/blog/' ? 'article' : 'website'}"/><meta property="og:image" content="${domain}/assets/images/gold-jewellery-hero.webp"/><meta property="og:image:alt" content="Gold jewellery arranged on ivory fabric"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${title}"/><meta name="twitter:description" content="${description}"/></head>`);
     const target = route === '/' ? 'dist/index.html' : path.join('dist', route.slice(1), 'index.html');
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html);
