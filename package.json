@@ -10,7 +10,8 @@
     "test:gold-rates": "node scripts/test-gold-rates.mjs",
     "preview": "vite preview",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "validate:articles": "node scripts/validate-articles.mjs"
+    "validate:articles": "node scripts/validate-articles.mjs",
+    "test:locations": "node scripts/test-locations.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",
