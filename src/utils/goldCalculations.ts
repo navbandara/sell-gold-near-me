@@ -7,6 +7,12 @@ export const GOLD_KARATS = [
 
 export type GoldKarat = (typeof GOLD_KARATS)[number]['karat'];
 
+export function parseWeightGrams(value: string): number | null {
+  if (value.trim() === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
 export function getKaratRate(base: number, karat: GoldKarat): number {
   const entry = GOLD_KARATS.find((item) => item.karat === karat);
   return base * (entry?.ratio ?? 1);

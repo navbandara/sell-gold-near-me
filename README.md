@@ -22,7 +22,7 @@ The gold-rate widget and calculator are mounted only on `/gold-price-today/`. Th
 
 Set `VITE_GOLD_RATES_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`. Copy `.env.example` as a starting point. The public anon key is visible in the browser bundle; never put service-role, secret, or database credentials in a `VITE_` variable. `.env.local` and other environment files are ignored by Git.
 
-The base rate unit has not been confirmed. `GOLD_RATE_UNIT_CONFIRMED` in `src/services/goldRates.ts` remains `false`, so the UI does not claim rates per pawn and calculator results remain disabled until the unit is verified.
+The supplied gold-rate source specification identifies `kt24_bid_base` and `kt24_ask_base` as LKR per pawn (8g). The calculator uses the selected karat's buying price and converts the pawn rate to a gram rate before multiplying by the entered grams.
 
 The public rate card currently omits an external source label and link. The data provider’s attribution requirements have not been verified; review them before deployment.
 

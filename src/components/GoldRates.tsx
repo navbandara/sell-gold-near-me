@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGoldRates } from '../hooks/useGoldRates';
 import { formatLkr, getKaratRate, GOLD_KARATS } from '../utils/goldCalculations';
-import { GOLD_RATE_UNIT_CONFIRMED } from '../services/goldRates';
 
 function formattedTimestamp(value: string | null): string {
   if (!value) return 'Not yet available';
@@ -86,7 +85,7 @@ export default function GoldRates() {
       </table>
     </div>
       <div className="gold-rates-definitions"><p><b>Buying Price</b><span>An indicative rate a buyer may use when assessing gold for purchase.</span></p><p><b>Selling Price</b><span>An indicative rate quoted when gold is offered for sale.</span></p></div>
-      <p className="gold-rates-unit">{GOLD_RATE_UNIT_CONFIRMED ? 'Rates per pawn (8g). ' : 'The source unit has not been verified; per-pawn (8g) rates are not confirmed. '}Lower-karat prices are estimates derived from the 24KT base rate. Final valuation depends on verified purity, weight and applicable adjustments.</p>
+      <p className="gold-rates-unit">Rates are per pawn (8g). Lower-karat prices are estimates derived from the 24KT base rate. Final valuation depends on verified purity, weight and applicable adjustments.</p>
     {rates && status === 'last-known' && <p className="gold-rates-stale" role="status">These are last known rates and may be outdated. Confirm current prices before relying on them.</p>}
   </section>;
 }

@@ -2,8 +2,8 @@ import type { GoldRateData, GoldRateRow } from '../types/goldRates';
 
 const env = (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env;
 const REQUEST_TIMEOUT_MS = 15_000;
-// Enable per-pawn display and calculator estimates only after the source confirms the unit.
-export const GOLD_RATE_UNIT_CONFIRMED = false;
+// The supplied source specification identifies kt24_bid_base and kt24_ask_base as LKR per pawn (8g).
+export const GOLD_RATE_UNIT = 'LKR_PER_PAWN_8G' as const;
 
 export class GoldRateRequestError extends Error {
   constructor(message: string, readonly status: number | null = null, readonly retryAfterMs: number | null = null) {
