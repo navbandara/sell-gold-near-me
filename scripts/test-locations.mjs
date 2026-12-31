@@ -14,6 +14,8 @@ try {
   assert.equal(searchGoldLocations('kollupitiya')[0].name, 'Kollupitiya');
   assert.equal(searchGoldLocations('Sri Jayawardenepura Kotte')[0].name, 'Nawala');
   assert.equal(searchGoldLocations('Nawala Road')[0].name, 'Nawala');
+  assert.equal(searchGoldLocations('Majestic City')[0].address, '3rd Floor, Majestic City, 21 Station Rd, Colombo 00400');
+  assert.equal(searchGoldLocations('Lattice Business Space')[0].address, '142 Bauddhaloka Mawatha, Colombo 00400');
   assert.equal(searchGoldLocations('no matching listing').length, 0);
   assert.equal(toSriLankanInternationalPhone('011 454 4644'), '+94114544644');
   assert.equal(toSriLankanInternationalPhone('071 171 4714'), '+94711714714');
@@ -26,6 +28,16 @@ try {
   assert.equal(cards.every(card => !card.includes('<img')), true, 'location cards contain no images');
   assert.equal((html.match(/href="tel:\+94/g) || []).length, 34, 'each card has a phone link and a Call button');
   assert.equal((html.match(/https:\/\/www\.google\.com\/maps\/search/g) || []).length, 17, 'each card has a Google Maps search');
+  const majesticCard = cards.find(card => card.includes('<h3>Majestic City</h3>'));
+  assert.ok(majesticCard, 'Majestic City card is rendered');
+  assert.ok(majesticCard.includes('3rd Floor, Majestic City, 21 Station Rd, Colombo 00400'));
+  assert.ok(majesticCard.includes('077 007 7262'));
+  assert.ok(majesticCard.includes('tel:+94770077262'));
+  assert.ok(majesticCard.includes(encodeURIComponent('3rd Floor, Majestic City, 21 Station Rd, Colombo 00400')));
+  const latticeCard = cards.find(card => card.includes('<h3>Lattice Business Space</h3>'));
+  assert.ok(latticeCard, 'Lattice Business Space card is rendered');
+  assert.ok(latticeCard.includes('142 Bauddhaloka Mawatha, Colombo 00400'));
+  assert.ok(latticeCard.includes(encodeURIComponent('142 Bauddhaloka Mawatha, Colombo 00400')));
   assert.equal(html.includes('WhatsApp'), false, 'unverified WhatsApp links are omitted');
   assert.equal(html.includes('ownership or affiliation with Sell Gold Near Me has not been verified'), true);
   assert.equal(html.includes('Ran Lanka'), false, 'source branding is absent from public rendered content');
