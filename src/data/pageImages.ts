@@ -32,14 +32,14 @@ export const serviceImages:Record<string,PageImage>={
  'Gold purity checking':asset('gold-purity-testing','Illustrative gold jewellery purity checking with a testing instrument')
 };
 const postAssets=[
- ['gold-weight-and-value-why-accurate-weighing-matters-when-selling-gold-in-sri-lanka','gold-valuation','Gold bracelet being weighed on a precision jewellery scale'],
- ['gold-purity-testing-in-sri-lanka-why-it-matters-before-selling-your-gold','gold-purity-testing','Close-up of a professional checking gold jewellery'],
- ['cash-for-gold-in-sri-lanka-how-to-turn-your-gold-into-instant-money-safely','cash-for-gold','Gold jewellery beside Sri Lankan rupee banknotes'],
- ['how-to-compare-gold-buyers-in-sri-lanka-before-you-sell','gold-buyers-near-me','Welcoming gold valuation counter in a jewellery showroom'],
- ['why-checking-todays-gold-rate-before-selling-is-so-important-in-sri-lanka-2','gold-price-today','Gold bars and jewellery on pale stone'],
- ['why-transparency-matters-when-selling-gold-in-sri-lanka','sell-gold-process','Customer and appraiser reviewing gold jewellery together'],
- ['sell-gold-coins-and-bars-in-sri-lanka-a-complete-guide-to-getting-the-best-value','gold-buyer-sri-lanka','Traditional Sri Lankan gold jewellery pieces'],
- ['what-happens-during-a-gold-valuation-a-complete-guide-for-sellers-in-sri-lanka','about-gold-buying','Professional gold appraisal workspace']
+ ['how-to-find-a-gold-buyer-near-me','gold-buyer-near-me','Gold jewellery being discussed at a bright valuation counter'],
+ ['gold-buyer-colombo-guide','gold-buyer-colombo','Gold jewellery and a scale at a Colombo appraisal counter'],
+ ['how-to-sell-gold-in-sri-lanka','sell-gold','Gold jewellery prepared for a careful sale assessment'],
+ ['gold-price-today-sri-lanka-guide','gold-price-today','Gold bars and jewellery on pale stone'],
+ ['gold-purity-testing-guide','gold-purity-testing','Close-up of a professional checking gold jewellery'],
+ ['sell-broken-gold-jewellery','old-gold-buyer','A broken gold chain and ring arranged for inspection'],
+ ['cash-for-gold-colombo-guide','cash-for-gold','Gold jewellery beside a precision scale'],
+ ['gold-valuation-explained','gold-valuation','A gold ring and chain beside a precision scale']
 ];
 export const blogImages:Record<string,PageImage>=Object.fromEntries(postAssets.map(([slug,file,alt])=>[slug,asset(file,alt,true)]));
 export const fallbackBlogImage=pageImages['/blog/'];
