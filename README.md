@@ -37,7 +37,7 @@ The public rate card currently omits an external source label and link. The data
 
 Use build command `npm run build` and output directory `dist`. Configure `VITE_GOLD_RATES_URL`, `VITE_SUPABASE_ANON_KEY`, `PRODUCTION_DOMAIN=https://sellgoldnearme.lk` and `VITE_SITE_URL=https://sellgoldnearme.lk` in **Workers & Pages → project → Settings → Environment variables** for Production (and Preview if needed). The Supabase anon key is public; never put service-role or other private credentials in a `VITE_` variable. Values are read at build time, so redeploy after changing them.
 
-The configured GitHub remote is `https://github.com/navbandara/sell-gold-near-me.git`. Cloudflare Pages deployment has not been verified from this workspace.
+The configured GitHub remote is `https://github.com/navbandara/sell-gold-near-me.git`. The Pages URL and custom domain served the current page content during the last HTTP check, but this workspace cannot inspect Cloudflare's integration state or report the deployed commit from the dashboard. The served rate bundle did not contain the configured Supabase endpoint, so set `VITE_GOLD_RATES_URL` and `VITE_SUPABASE_ANON_KEY` in the production environment and redeploy before relying on live rate updates.
 
 ## Search Console
 
