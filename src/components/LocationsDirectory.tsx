@@ -37,6 +37,5 @@ export default function LocationsDirectory() {
         </article>;
       })}
     </div> : <p className="locations-empty" role="status">No listings match that search. Try another location or address.</p>}
-    <p className="locations-directory-note">These are directory listings. Their ownership or affiliation with Sell Gold Near Me has not been verified.</p>
   </section>;
 }
